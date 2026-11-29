@@ -1,0 +1,77 @@
+@model IEnumerable<Receipt>
+
+@{
+    ViewData["Title"] = "Payment History";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-history me-2"></i>Payment History</h2>
+    <div>
+        <a asp-controller="Report" asp-action="ExportPaymentHistoryToExcel" class="btn btn-success">
+            <i class="fas fa-file-excel me-2"></i>Export Excel
+        </a>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <form asp-action="Search" method="get" class="d-flex">
+                    <input type="text" name="searchTerm" class="form-control me-2" placeholder="Search by name, receipt no..." />
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="col-md-8 text-end">
+                <a asp-action="Filter" class="btn btn-outline-primary">
+                    <i class="fas fa-filter me-2"></i>Filter
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Receipt No</th>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                        <th>Class</th>
+                        <th>Payment Date</th>
+                        <th>Fee Month</th>
+                        <th>Amount Paid</th>
+                        <th>Remaining</th>
+                        <th>Method</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var receipt in Model)
+                    {
+                        <tr>
+                            <td>@receipt.ReceiptNumber</td>
+                            <td>@receipt.StudentName</td>
+                            <td>@receipt.StudentId</td>
+                            <td>@receipt.Class</td>
+                            <td>@receipt.PaymentDate.ToString("dd-MM-yyyy")</td>
+                            <td>@receipt.FeeMonth</td>
+                            <td class="text-success">₹@receipt.AmountPaid.ToString("N0")</td>
+                            <td class="text-danger">₹@receipt.RemainingBalance.ToString("N0")</td>
+                            <td>@receipt.PaymentMethod</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@receipt.ReceiptId" class="btn btn-sm btn-info">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a asp-action="DownloadPdf" asp-route-id="@receipt.ReceiptId" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

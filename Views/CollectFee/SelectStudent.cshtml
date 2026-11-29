@@ -1,0 +1,91 @@
+@model CollectFeeViewModel
+
+@{
+    ViewData["Title"] = "Collect Fees - " + Model.Student.StudentName;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-graduate me-2"></i>@Model.Student.StudentName</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Search
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0">Student Summary</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>ID:</strong> @Model.Student.StudentId</p>
+                <p><strong>Parent:</strong> @Model.Student.ParentName</p>
+                <p><strong>Mobile:</strong> @Model.Student.MobileNumber</p>
+                <p><strong>Class:</strong> @Model.Student.Standard</p>
+                <p><strong>Monthly Fees:</strong> ₹@Model.Student.MonthlyFees.ToString("N0")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">Payment Summary</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Paid:</strong> <span class="text-success">₹@Model.TotalPaid.ToString("N0")</span></p>
+                <p><strong>Total Pending:</strong> <span class="text-danger">₹@Model.TotalPending.ToString("N0")</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3">Pending Fees</h4>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fee Month</th>
+                        <th>Total Fees</th>
+                        <th>Paid</th>
+                        <th>Remaining</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fee in Model.PendingFees)
+                    {
+                        <tr>
+                            <td>@fee.FeeMonth</td>
+                            <td>₹@fee.TotalFees.ToString("N0")</td>
+                            <td class="text-success">₹@fee.PaidAmount.ToString("N0")</td>
+                            <td class="text-danger">₹@fee.RemainingBalance.ToString("N0")</td>
+                            <td>@fee.DueDate.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <span class="badge @(fee.PaymentStatus == "Paid" ? "bg-success" : fee.PaymentStatus == "Partially Paid" ? "bg-warning" : "bg-danger")">
+                                    @fee.PaymentStatus
+                                </span>
+                            </td>
+                            <td>
+                                @if (fee.RemainingBalance > 0)
+                                {
+                                    <a asp-action="Collect" asp-route-studentId="@Model.Student.StudentId" asp-route-feeRecordId="@fee.FeeRecordId" class="btn btn-sm btn-success">
+                                        <i class="fas fa-money-bill-wave"></i> Pay
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-success"><i class="fas fa-check"></i> Paid</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

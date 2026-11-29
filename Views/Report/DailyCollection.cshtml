@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Daily Collection Report";
+    var date = ViewBag.Date as DateTime?;
+    var collection = ViewBag.Collection as decimal?;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-calendar-day me-2"></i>Daily Collection Report</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Reports
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form asp-action="DailyCollection" method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Select Date</label>
+                <input name="date" type="date" class="form-control" value="@(date?.ToString("yyyy-MM-dd") ?? DateTime.Now.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Generate Report</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Collection Summary</h5>
+            </div>
+            <div class="card-body">
+                <h3 class="text-center">₹@collection?.ToString("N0")</h3>
+                <p class="text-center text-muted">Total Collection on @(date?.ToString("dd-MM-yyyy") ?? DateTime.Now.ToString("dd-MM-yyyy"))</p>
+            </div>
+        </div>
+    </div>
+</div>

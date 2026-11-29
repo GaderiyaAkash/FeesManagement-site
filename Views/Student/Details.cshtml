@@ -1,0 +1,129 @@
+@model Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-graduate me-2"></i>Student Details</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Student ID:</strong> @Model.StudentId
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Student Name:</strong> @Model.StudentName
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Parent Name:</strong> @Model.ParentName
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Mobile Number:</strong> @Model.MobileNumber
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Alternate Mobile:</strong> @Model.AlternateMobileNumber ?? "N/A"
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Address:</strong> @Model.Address ?? "N/A"
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>School Name:</strong> @Model.SchoolName ?? "N/A"
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Standard:</strong> @Model.Standard
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Subject:</strong> @Model.Subject ?? "N/A"
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Admission Date:</strong> @Model.AdmissionDate.ToString("dd-MM-yyyy")
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Monthly Fees:</strong> ₹@Model.MonthlyFees.ToString("N0")
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Academic Year:</strong> @Model.AcademicYear
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Status:</strong>
+                        <span class="badge @(Model.StudentStatus == "Active" ? "bg-success" : "bg-danger")">
+                            @Model.StudentStatus
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-warning">
+                        <i class="fas fa-edit me-2"></i>Edit Student
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.StudentId" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Delete Student
+                    </a>
+                    <a asp-controller="CollectFee" asp-action="SelectStudent" asp-route-id="@Model.StudentId" class="btn btn-success">
+                        <i class="fas fa-money-bill-wave me-2"></i>Collect Fees
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Payment History</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Receipt No</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Payments != null && Model.Payments.Any())
+                    {
+                        @foreach (var payment in Model.Payments.OrderByDescending(p => p.PaymentDate))
+                        {
+                            <tr>
+                                <td>@payment.ReceiptNumber</td>
+                                <td>@payment.PaymentDate.ToString("dd-MM-yyyy")</td>
+                                <td class="text-success">₹@payment.AmountPaid.ToString("N0")</td>
+                                <td>@payment.PaymentMethod</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center">No payments found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

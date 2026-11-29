@@ -1,0 +1,94 @@
+@model Receipt
+
+@{
+    ViewData["Title"] = "Receipt - " + Model.ReceiptNumber;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-receipt me-2"></i>Receipt #@Model.ReceiptNumber</h2>
+    <div>
+        <a asp-action="DownloadPdf" asp-route-id="@Model.ReceiptId" class="btn btn-primary">
+            <i class="fas fa-download me-2"></i>Download PDF
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">RPA TUITION CLASSES</h4>
+                <p class="mb-0">OFFICIAL FEE PAYMENT RECEIPT</p>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Receipt Number:</strong> @Model.ReceiptNumber
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <strong>Payment Date:</strong> @Model.PaymentDate.ToString("dd-MM-yyyy")
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Student Details</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Student Name:</strong> @Model.StudentName</p>
+                        <p><strong>Student ID:</strong> @Model.StudentId</p>
+                        <p><strong>Parent Name:</strong> @Model.ParentName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Class:</strong> @Model.Class</p>
+                        <p><strong>Academic Year:</strong> @Model.AcademicYear</p>
+                        <p><strong>Fee Month:</strong> @Model.FeeMonth</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Fee Details</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Total Fees:</strong> ₹@Model.TotalFees.ToString("N0")</p>
+                        <p><strong>Previous Balance:</strong> ₹@Model.PreviousBalance.ToString("N0")</p>
+                        <p><strong>Discount:</strong> ₹@Model.Discount.ToString("N0")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Amount Paid:</strong> <span class="text-success">₹@Model.AmountPaid.ToString("N0")</span></p>
+                        <p><strong>Remaining Balance:</strong> <span class="text-danger">₹@Model.RemainingBalance.ToString("N0")</span></p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Payment Details</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Payment Method:</strong> @Model.PaymentMethod</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Transaction Reference:</strong> @(Model.TransactionReference ?? "N/A")</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="text-end mt-4">
+                    <p><strong>Teacher Signature:</strong> _________________</p>
+                    <p class="text-muted">@Model.TeacherSignature</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button onclick="window.print()" class="btn btn-secondary">
+                        <i class="fas fa-print me-2"></i>Print Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

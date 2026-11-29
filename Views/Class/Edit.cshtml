@@ -1,0 +1,67 @@
+@model Class
+
+@{
+    ViewData["Title"] = "Edit Class";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-edit me-2"></i>Edit Class</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="ClassId" />
+
+                    <div class="mb-3">
+                        <label asp-for="ClassName" class="form-label">Class Name *</label>
+                        <select asp-for="ClassName" class="form-select">
+                            <option value="">Select Class</option>
+                            <option value="Jr.Kg" selected="@(Model.ClassName == "Jr.Kg")">Jr.Kg</option>
+                            <option value="Sr.Kg" selected="@(Model.ClassName == "Sr.Kg")">Sr.Kg</option>
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                <option value="@i.ToString()" selected="@(Model.ClassName == i.ToString())">@i</option>
+                            }
+                        </select>
+                        <span asp-validation-for="ClassName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="form-label">Subject</label>
+                        <input asp-for="Subject" class="form-control" />
+                        <span asp-validation-for="Subject" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MonthlyFees" class="form-label">Monthly Fees</label>
+                        <input asp-for="MonthlyFees" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="MonthlyFees" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsActive" class="form-check-label">Active</label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Update Class</button>
+                        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
